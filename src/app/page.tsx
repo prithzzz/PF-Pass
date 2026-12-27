@@ -55,10 +55,10 @@ export default function Home() {
 
         <div className="flex flex-wrap items-center gap-3">
           <Link
-            href="/results"
+            href="/upload"
             className="inline-flex items-center justify-center rounded-xl bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-700 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200"
           >
-            Open Verification Dashboard (/results)
+            Start Document Check (/upload)
           </Link>
         </div>
 
