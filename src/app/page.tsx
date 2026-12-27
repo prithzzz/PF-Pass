@@ -18,13 +18,13 @@ export default function Home() {
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div className="rounded-xl border border-zinc-200 p-4 dark:border-zinc-800">
-            <p className="text-xs font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400">
+          <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4 dark:border-emerald-900/60 dark:bg-emerald-950/20">
+            <p className="text-xs font-semibold tracking-wide text-emerald-700 uppercase dark:text-emerald-400">
               1. Extract
             </p>
             <p className="mt-1 text-sm font-medium">Document Intelligence</p>
-            <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-              Module A — pending team integration
+            <p className="mt-1 text-xs text-emerald-700 dark:text-emerald-400">
+              Module A — ready
             </p>
           </div>
 
@@ -40,25 +40,25 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-zinc-200 p-4 dark:border-zinc-800">
-            <p className="text-xs font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400">
+          <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4 dark:border-emerald-900/60 dark:bg-emerald-950/20">
+            <p className="text-xs font-semibold tracking-wide text-emerald-700 uppercase dark:text-emerald-400">
               3. Explain
             </p>
             <p className="mt-1 text-sm font-medium">
               AI &amp; Voice Assistance
             </p>
-            <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-              Module C — pending team integration
+            <p className="mt-1 text-xs text-emerald-700 dark:text-emerald-400">
+              Module C — ready
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           <Link
-            href="/results"
+            href="/upload"
             className="inline-flex items-center justify-center rounded-xl bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-700 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200"
           >
-            Open Verification Dashboard (/results)
+            Start Document Check (/upload)
           </Link>
         </div>
 

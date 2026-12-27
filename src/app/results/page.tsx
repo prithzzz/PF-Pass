@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import type { ExtractedDocument, VerificationFlag } from "@/types";
+import { useState } from "react";
+import type { ExtractedDocument, VerificationResponse } from "@/types";
+import { ExplanationPanel } from "@/components/assistance/ExplanationPanel";
 import { VerificationDashboard } from "@/components/verification/VerificationDashboard";
-
-const STORAGE_KEY = "pf-pass:extracted-docs";
+import { useVerification } from "@/components/verification/VerificationProvider";
 
 const SAMPLE_PRESETS: Record<
   string,
@@ -161,7 +161,7 @@ const SAMPLE_PRESETS: Record<
 };
 
 export default function ResultsPage() {
-  const [flags, setFlags] = useState<VerificationFlag[] | null>(null);
+  const { flags, setFlags } = useVerification();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sourceLabel, setSourceLabel] = useState<string | null>(null);
@@ -177,14 +177,22 @@ export default function ResultsPage() {
         body: JSON.stringify({ docs }),
       });
 
-      const data = await response.json();
+      const data = (await response.json().catch(() => null)) as
+        | (Partial<VerificationResponse> & { error?: string })
+        | null;
       if (!response.ok) {
         setError(data?.error ?? "Verification failed.");
         setFlags(null);
         return;
       }
 
-      setFlags(data.flags ?? []);
+      if (!Array.isArray(data?.flags)) {
+        setError("The verification service returned an unexpected response.");
+        setFlags(null);
+        return;
+      }
+
+      setFlags(data.flags);
       setSourceLabel(label);
     } catch {
       setError("Could not reach /api/check. Please try again.");
@@ -193,21 +201,6 @@ export default function ResultsPage() {
       setLoading(false);
     }
   }
-
-  useEffect(() => {
-    try {
-      const saved = sessionStorage.getItem(STORAGE_KEY);
-      if (!saved) {
-        return;
-      }
-      const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        void runVerification(parsed, "Uploaded Documents");
-      }
-    } catch {
-      // Ignore malformed sessionStorage and show sample/empty state
-    }
-  }, []);
 
   return (
     <div className="min-h-screen bg-zinc-50 px-4 py-8 text-zinc-900 dark:bg-black dark:text-zinc-50 sm:px-6 lg:px-8">
@@ -271,8 +264,14 @@ export default function ResultsPage() {
               No uploaded documents loaded yet
             </h2>
             <p className="mx-auto mt-1 max-w-md text-sm text-zinc-600 dark:text-zinc-400">
-              Document upload (Module A) is not connected yet. Choose a
-              synthetic sample preset above to test Module B&apos;s{" "}
+              No verification results are available in this session.{" "}
+              <Link
+                href="/upload"
+                className="font-medium text-zinc-900 underline underline-offset-2 dark:text-zinc-100"
+              >
+                Upload documents
+              </Link>{" "}
+              or choose a synthetic sample preset to run Module B&apos;s{" "}
               <code className="rounded bg-zinc-100 px-1 py-0.5 font-mono text-xs dark:bg-zinc-900">
                 POST /api/check
               </code>{" "}
@@ -281,7 +280,12 @@ export default function ResultsPage() {
           </div>
         )}
 
-        {!loading && flags !== null && <VerificationDashboard flags={flags} />}
+        {!loading && flags !== null && (
+          <>
+            <VerificationDashboard flags={flags} />
+            <ExplanationPanel flags={flags} />
+          </>
+        )}
       </div>
     </div>
   );
