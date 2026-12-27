@@ -33,6 +33,10 @@ export function AudioPlayer({
   const requestIdRef = useRef(0);
 
   const cacheKey = `${language}::${text.trim()}`;
+  const isCurrent = generatedFor === cacheKey;
+  const visibleAudioUrl = isCurrent ? audioUrl : null;
+  const visibleTruncated = isCurrent ? truncated : false;
+  const visibleError = isCurrent ? error : null;
 
   const revokeActiveUrl = () => {
     if (activeUrlRef.current) {
@@ -47,21 +51,18 @@ export function AudioPlayer({
     };
   }, []);
 
-  // Reset previously generated audio when text or language changes.
+  // Revoke any stale object URL when text or language changes.
   useEffect(() => {
     if (generatedFor && generatedFor !== cacheKey) {
       requestIdRef.current += 1;
       revokeActiveUrl();
-      setAudioUrl(null);
-      setTruncated(false);
-      setError(null);
-      setGeneratedFor(null);
     }
   }, [cacheKey, generatedFor]);
 
   const handleGenerate = async () => {
     if (!text.trim()) {
       setError("No explanation text is available to read aloud.");
+      setGeneratedFor(cacheKey);
       return;
     }
 
@@ -91,6 +92,7 @@ export function AudioPlayer({
 
       if (!response.ok || !payload.audioBase64) {
         setError(payload.error ?? "Unable to generate voice output right now.");
+        setGeneratedFor(cacheKey);
         return;
       }
 
@@ -106,6 +108,7 @@ export function AudioPlayer({
     } catch {
       if (requestIdRef.current === currentRequestId) {
         setError("Network error while generating voice output.");
+        setGeneratedFor(cacheKey);
       }
     } finally {
       if (requestIdRef.current === currentRequestId) {
@@ -126,24 +129,24 @@ export function AudioPlayer({
           disabled={loading || !text.trim()}
           className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {loading ? "Generating audio..." : audioUrl ? "Regenerate" : label}
+          {loading ? "Generating audio..." : visibleAudioUrl ? "Regenerate" : label}
         </button>
       </div>
 
-      {error && (
+      {visibleError && (
         <p className="text-xs text-red-600 dark:text-red-400" role="alert">
-          {error}
+          {visibleError}
         </p>
       )}
 
-      {truncated && (
+      {visibleTruncated && (
         <p className="text-xs text-amber-700 dark:text-amber-400">
           Audio was shortened to fit the voice synthesis character limit.
         </p>
       )}
 
-      {audioUrl && (
-        <audio controls src={audioUrl} className="w-full" autoPlay>
+      {visibleAudioUrl && (
+        <audio controls src={visibleAudioUrl} className="w-full" autoPlay>
           Your browser does not support audio playback.
         </audio>
       )}

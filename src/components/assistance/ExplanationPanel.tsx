@@ -35,7 +35,7 @@ export function ExplanationPanel({
 }: ExplanationPanelProps) {
   const [language, setLanguage] = useState<SupportedLanguage>(initialLanguage);
   const [data, setData] = useState<ExplainResponse | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(autoFetch && flags.length > 0);
   const [error, setError] = useState<string | null>(null);
   const [showLetter, setShowLetter] = useState(false);
 
@@ -84,15 +84,66 @@ export function ExplanationPanel({
   );
 
   useEffect(() => {
-    if (!autoFetch) {
+    if (!autoFetch || flags.length === 0) {
       return;
     }
 
     const controller = new AbortController();
-    void fetchExplanations(language, controller.signal);
+    let active = true;
 
-    return () => controller.abort();
-  }, [autoFetch, language, fetchExplanations]);
+    const run = async () => {
+      try {
+        const response = await fetch("/api/explain", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            flags,
+            language,
+          }),
+          signal: controller.signal,
+        });
+
+        const payload = (await response.json()) as Partial<ExplainResponse> & {
+          error?: string;
+        };
+
+        if (!active) {
+          return;
+        }
+
+        if (!response.ok || !Array.isArray(payload.items)) {
+          setError(payload.error ?? "Unable to generate AI explanations.");
+          setLoading(false);
+          return;
+        }
+
+        setData(payload as ExplainResponse);
+        setError(null);
+        setLoading(false);
+      } catch (err) {
+        if (!active || (err instanceof Error && err.name === "AbortError")) {
+          return;
+        }
+        setError("Network error while generating explanations.");
+        setLoading(false);
+      }
+    };
+
+    void run();
+
+    return () => {
+      active = false;
+      controller.abort();
+    };
+  }, [autoFetch, language, flags]);
+
+  const handleLanguageChange = (nextLanguage: SupportedLanguage) => {
+    setLanguage(nextLanguage);
+    if (autoFetch && flags.length > 0) {
+      setLoading(true);
+      setError(null);
+    }
+  };
 
   const hasActionableFlags = flags.some(
     (flag) => flag.level === "red" || flag.level === "amber",
@@ -116,7 +167,7 @@ export function ExplanationPanel({
         <div className="flex flex-wrap items-center gap-2">
           <LanguageSelector
             value={language}
-            onChange={setLanguage}
+            onChange={handleLanguageChange}
             disabled={loading}
           />
           {!autoFetch && (
