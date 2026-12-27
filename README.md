@@ -15,7 +15,7 @@ Many EPF claimants face difficulties due to mismatched personal information, inc
 
 PF Pass simplifies this process by allowing users to upload their EPF-related documents, automatically extract relevant information, detect potential discrepancies and receive easy-to-understand corrective guidance in their preferred language.
 
-The application uses Sarvam AI products for document intelligence, multilingual explanations and voice assistance.
+The application uses Sarvam AI products for document intelligence, multilingual explanations providing support in English as well as 11 Indian languages, and voice assistance.
 
 ### Core Workflow
 
