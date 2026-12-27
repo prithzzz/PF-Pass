@@ -16,10 +16,10 @@ export function LanguageSelector({
   id = "pf-pass-language",
 }: LanguageSelectorProps) {
   return (
-    <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2">
+    <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2.5">
       <label
         htmlFor={id}
-        className="text-xs font-medium text-neutral-600 dark:text-neutral-300"
+        className="text-[11px] font-semibold uppercase tracking-wider text-slate-400"
       >
         Language
       </label>
@@ -28,10 +28,14 @@ export function LanguageSelector({
         value={value}
         disabled={disabled}
         onChange={(event) => onChange(event.target.value as SupportedLanguage)}
-        className="rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 shadow-xs outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:cursor-not-allowed disabled:opacity-60 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
+        className="rounded-xl border border-slate-700/80 bg-[#0f1c2e] px-3.5 py-2 text-sm font-medium text-slate-100 outline-none transition focus:border-teal-400/70 focus:ring-2 focus:ring-teal-400/20 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {LANGUAGE_OPTIONS.map((option) => (
-          <option key={option.code} value={option.code}>
+          <option
+            key={option.code}
+            value={option.code}
+            className="bg-[#0b1524] text-slate-100"
+          >
             {option.nativeLabel} — {option.label}
           </option>
         ))}

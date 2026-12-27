@@ -118,35 +118,71 @@ export function AudioPlayer({
   };
 
   return (
-    <div className="flex flex-col gap-2 rounded-xl border border-neutral-200 bg-neutral-50 p-3 dark:border-neutral-800 dark:bg-neutral-900/60">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-medium text-neutral-700 dark:text-neutral-300">
-          Voice Assistance (Sarvam Bulbul)
-        </span>
+    <div className="flex flex-col gap-3 rounded-xl border border-slate-700/60 bg-[#0d192a]/90 p-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-teal-400/30 bg-teal-500/15 text-teal-300">
+            <svg
+              aria-hidden="true"
+              className="h-3.5 w-3.5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M11 5L6 9H2v6h4l5 4V5zm4.54 3.46a5 5 0 010 7.07m2.83-9.9a9 9 0 010 12.73"
+              />
+            </svg>
+          </span>
+          <div>
+            <p className="text-xs font-semibold text-slate-100">
+              Voice Assistance
+            </p>
+            <p className="text-[11px] text-slate-400">
+              Powered by Sarvam Bulbul
+            </p>
+          </div>
+        </div>
+
         <button
           type="button"
           onClick={handleGenerate}
           disabled={loading || !text.trim()}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-400 px-3.5 py-2 text-xs font-semibold text-slate-950 shadow-sm shadow-teal-500/20 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          {loading ? "Generating audio..." : visibleAudioUrl ? "Regenerate" : label}
+          {loading
+            ? "Generating audio..."
+            : visibleAudioUrl
+              ? "Regenerate"
+              : label}
         </button>
       </div>
 
       {visibleError && (
-        <p className="text-xs text-red-600 dark:text-red-400" role="alert">
+        <p
+          className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-300"
+          role="alert"
+        >
           {visibleError}
         </p>
       )}
 
       {visibleTruncated && (
-        <p className="text-xs text-amber-700 dark:text-amber-400">
+        <p className="text-xs text-amber-300">
           Audio was shortened to fit the voice synthesis character limit.
         </p>
       )}
 
       {visibleAudioUrl && (
-        <audio controls src={visibleAudioUrl} className="w-full" autoPlay>
+        <audio
+          controls
+          src={visibleAudioUrl}
+          className="h-10 w-full rounded-lg [color-scheme:dark]"
+          autoPlay
+        >
           Your browser does not support audio playback.
         </audio>
       )}
