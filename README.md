@@ -100,6 +100,21 @@ Whether two details match is **never left to a language model**. A deterministic
 - There are no user accounts and no database.
 - Documents are sent to Sarvam AI for processing.
 
+## Additional Features
+
+1. **Sarvam Saaras – Voice Input:** Allows users to ask questions using uploaded or recorded audio, converting speech into text.
+
+2. **Sarvam Mayura – Multilingual Translation:** Translates explanations between 11 supported Indian languages.
+
+3. **Voice Q&A:** Allows users to ask questions about verification results and receive contextual answers using Sarvam 105B.
+
+4. **Synthetic Sample Presets:** Provides three synthetic scenarios:
+   - All Matching
+   - Discrepancies
+   - Missing / Ambiguous
+
+5. **AI Assistance Preview:** A standalone preview page for explanations, audio playback, correction letters, and Sarvam assistance components.
+
 ## Getting Started
 
 **Prerequisites:** Node.js 20.9 or later, npm and a Sarvam AI API key.
