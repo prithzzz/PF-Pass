@@ -90,6 +90,14 @@ Used to generate simple-language explanations and corrective instructions based 
 
 Used to convert explanations into speech in the selected supported language.
 
+**4. Sarvam Saaras**
+
+Used for voice input in Module C – AI Assistance & Communication, converting uploaded or recorded audio into text so users can ask questions by voice instead of typing.
+
+**5. Sarvam Mayura**
+
+Used for multilingual translation in Module C – AI Assistance & Communication, translating explanations between 11 supported Indian languages to make EPF guidance easier to understand.
+
 Official documentation: https://docs.sarvam.ai/
 
 All API integrations must follow the official documentation. Do not assume API endpoints, request formats, model identifiers or response structures.
@@ -198,6 +206,9 @@ Responsibilities:
 - Language selection.
 - Audio playback.
 - Correction letter generation (if time permits).
+- **Saaras – Voice Input:** Allows users to ask questions using uploaded or recorded audio instead of typing, converting speech into text.
+- **Mayura – Multilingual Translation:** Translates explanations between 11 supported Indian languages so EPF guidance is easier to understand.
+- **Voice Q&A:** Lets users ask questions about their verification results and receive contextual answers through Sarvam 105B, with sensitive raw document values excluded from the information sent to the AI model.
 
 Main APIs:
 
@@ -658,6 +669,18 @@ Each module must also be independently testable using mock responses before inte
 ### Sample Demo
 
 A Try Sample button should load synthetic sample documents and demonstrate the complete workflow without requiring users to upload their own files.
+
+**Synthetic Sample Presets**
+
+The Results Dashboard also provides three synthetic sample presets so users can explore the verification workflow using synthetic data without uploading actual documents:
+
+- **All Matching**
+- **Discrepancies**
+- **Missing / Ambiguous**
+
+### AI Assistance Preview
+
+A standalone preview page for testing Module C features, including explanations, audio playback, correction letters, and Sarvam assistance components.
 
 ---
 
