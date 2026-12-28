@@ -6,6 +6,8 @@ import type { VerificationFlag, VerificationLevel } from "@/types";
 import { AudioPlayer } from "./AudioPlayer";
 import { CorrectionLetter } from "./CorrectionLetter";
 import { LanguageSelector } from "./LanguageSelector";
+// import { SaarasInput, MayuraTranslator } from "./SarvamExtras";
+import { SarvamExtras } from "./SarvamExtras";
 
 interface ExplanationPanelProps {
   flags: VerificationFlag[];
@@ -164,6 +166,14 @@ export function ExplanationPanel({
       aria-label="AI Explanation and Voice Assistance"
       className="space-y-6"
     >
+      {/* <SaarasInput />
+      {data && !loading && (
+        <MayuraTranslator
+          text={data.summary}
+          sourceLanguage={language}
+        />
+      )} */}
+
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-2">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-400">
@@ -343,6 +353,9 @@ export function ExplanationPanel({
               );
             })}
           </div>
+
+          {/* Saaras + 105B + Mayura integration */}
+          <SarvamExtras flags={flags} />
 
           {hasActionableFlags && (
             <div className="space-y-4">
